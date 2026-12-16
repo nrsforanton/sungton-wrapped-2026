@@ -12,7 +12,7 @@ const moments = Array.from({ length: TOTAL_MOMENTS }, (_, i) => {
 });
 
 let userName = "";
-let selectedEmoji = "🧸";
+let selectedEmoji = "🐘";
 let queue = [];
 let currentChamp = null;
 let currentChallenger = null;
@@ -36,7 +36,27 @@ const cardRight = document.getElementById('card-right');
 const imgLeft = document.getElementById('img-left');
 const imgRight = document.getElementById('img-right');
 
-// ล้างข้อความเตือนเมื่อเริ่มพิมพ์ชื่อ
+function preloadUpcoming() {
+  const targets = [currentChamp, currentChallenger, queue[0], queue[1]].filter(Boolean);
+  targets.forEach((m) => {
+    const img = new Image();
+    img.decoding = "async";
+    img.src = m.src;
+  });
+}
+
+function attachImageFallback(imgElement, momentObj) {
+  imgElement.onerror = () => {
+    if (!momentObj.src.endsWith('.png') && !imgElement.dataset.triedPng) {
+      imgElement.dataset.triedPng = "1";
+      imgElement.src = momentObj.src.replace(/\.jpg$/i, '.png');
+    } else if (!imgElement.dataset.triedUpperJpg) {
+      imgElement.dataset.triedUpperJpg = "1";
+      imgElement.src = momentObj.src.replace(/\.jpg$/i, '.JPG');
+    }
+  };
+}
+
 nameInput.addEventListener('input', () => {
   if (nameInput.value.trim().length > 0) {
     nameInput.classList.remove('error');
@@ -90,8 +110,18 @@ function renderMatch() {
   roundCounter.textContent = `Round ${round} of ${totalRounds}`;
   progressFill.style.width = `${(round / totalRounds) * 100}%`;
 
+  imgLeft.dataset.triedPng = "";
+  imgLeft.dataset.triedUpperJpg = "";
+  imgRight.dataset.triedPng = "";
+  imgRight.dataset.triedUpperJpg = "";
+
+  attachImageFallback(imgLeft, currentChamp);
+  attachImageFallback(imgRight, currentChallenger);
+
   imgLeft.src = currentChamp.src;
   imgRight.src = currentChallenger.src;
+
+  preloadUpcoming();
 }
 
 function handleChoice(winner) {
@@ -124,9 +154,17 @@ function showResult(top1Moment) {
   const top2Moment = runnersUp[0];
   const top3Moment = runnersUp[1];
 
-  document.getElementById('top1-img').src = top1Moment.src;
-  document.getElementById('top2-img').src = top2Moment.src;
-  document.getElementById('top3-img').src = top3Moment.src;
+  const t1 = document.getElementById('top1-img');
+  const t2 = document.getElementById('top2-img');
+  const t3 = document.getElementById('top3-img');
+
+  attachImageFallback(t1, top1Moment);
+  attachImageFallback(t2, top2Moment);
+  attachImageFallback(t3, top3Moment);
+
+  t1.src = top1Moment.src;
+  t2.src = top2Moment.src;
+  t3.src = top3Moment.src;
 }
 
 document.getElementById('save-img-btn').addEventListener('click', async () => {
@@ -145,7 +183,7 @@ document.getElementById('save-img-btn').addEventListener('click', async () => {
     captureArea.style.padding = "28px 32px 24px";
 
     const rawCanvas = await html2canvas(captureArea, {
-      scale: 2,
+      scale: 1.5,
       backgroundColor: "#F3EC6B",
       useCORS: true,
       width: 1080
