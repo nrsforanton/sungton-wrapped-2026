@@ -257,7 +257,7 @@ body {
 }
 
 .result-brand {
-  font-size: clamp(1.9rem, 3.2vw, 2.1rem);
+  font-size: clamp(1.5rem, 3.2vw, 2.1rem);
   font-weight: 800;
   font-style: italic;
 }

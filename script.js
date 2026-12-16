@@ -169,24 +169,49 @@ function showResult(top1Moment) {
 
 document.getElementById('save-img-btn').addEventListener('click', async () => {
   const captureArea = document.getElementById('capture-area');
+  const brandEl = captureArea.querySelector('.result-brand');
+  const editionEl = captureArea.querySelector('.result-edition');
   const displayNameEl = document.getElementById('display-name');
   const displayEmojiEl = document.getElementById('display-emoji');
+  const taglineEl = captureArea.querySelector('.result-tagline');
+  const rankEls = captureArea.querySelectorAll('.top-rank-title');
+  const footerEl = captureArea.querySelector('.result-footer');
+
   const saveBtnText = document.querySelector('#save-img-btn .btn-main-text');
   const originalText = saveBtnText.textContent;
   saveBtnText.textContent = "SAVING...";
 
-  const prevWidth = captureArea.style.width;
-  const prevMaxWidth = captureArea.style.maxWidth;
-  const prevPadding = captureArea.style.padding;
-  const prevNameFontSize = displayNameEl.style.fontSize;
-  const prevEmojiFontSize = displayEmojiEl.style.fontSize;
+  const prevStyles = {
+    width: captureArea.style.width,
+    maxWidth: captureArea.style.maxWidth,
+    padding: captureArea.style.padding,
+    brand: brandEl ? brandEl.style.fontSize : "",
+    edition: editionEl ? editionEl.style.fontSize : "",
+    name: displayNameEl ? displayNameEl.style.fontSize : "",
+    emoji: displayEmojiEl ? displayEmojiEl.style.fontSize : "",
+    tagline: taglineEl ? taglineEl.style.fontSize : "",
+    taglineMargin: taglineEl ? taglineEl.style.marginBottom : "",
+    ranks: Array.from(rankEls).map(el => el.style.fontSize),
+    footer: footerEl ? footerEl.style.fontSize : ""
+  };
 
   try {
     captureArea.style.width = "1080px";
     captureArea.style.maxWidth = "1080px";
-    captureArea.style.padding = "28px 32px 24px";
-    displayNameEl.style.fontSize = "34px";
-    displayEmojiEl.style.fontSize = "32px";
+    captureArea.style.padding = "32px 36px 28px";
+
+    if (brandEl) brandEl.style.fontSize = "44px";
+    if (editionEl) editionEl.style.fontSize = "18px";
+    if (displayNameEl) displayNameEl.style.fontSize = "44px";
+    if (displayEmojiEl) displayEmojiEl.style.fontSize = "40px";
+    if (taglineEl) {
+      taglineEl.style.fontSize = "20px";
+      taglineEl.style.marginBottom = "18px";
+    }
+    rankEls.forEach(el => {
+      el.style.fontSize = "24px";
+    });
+    if (footerEl) footerEl.style.fontSize = "20px";
 
     const rawCanvas = await html2canvas(captureArea, {
       scale: 2,
@@ -236,11 +261,21 @@ document.getElementById('save-img-btn').addEventListener('click', async () => {
   } catch (err) {
     alert("ไม่สามารถบันทึกรูปได้ กรุณาลองใหม่อีกครั้ง");
   } finally {
-    captureArea.style.width = prevWidth;
-    captureArea.style.maxWidth = prevMaxWidth;
-    captureArea.style.padding = prevPadding;
-    displayNameEl.style.fontSize = prevNameFontSize;
-    displayEmojiEl.style.fontSize = prevEmojiFontSize;
+    captureArea.style.width = prevStyles.width;
+    captureArea.style.maxWidth = prevStyles.maxWidth;
+    captureArea.style.padding = prevStyles.padding;
+    if (brandEl) brandEl.style.fontSize = prevStyles.brand;
+    if (editionEl) editionEl.style.fontSize = prevStyles.edition;
+    if (displayNameEl) displayNameEl.style.fontSize = prevStyles.name;
+    if (displayEmojiEl) displayEmojiEl.style.fontSize = prevStyles.emoji;
+    if (taglineEl) {
+      taglineEl.style.fontSize = prevStyles.tagline;
+      taglineEl.style.marginBottom = prevStyles.taglineMargin;
+    }
+    rankEls.forEach((el, idx) => {
+      el.style.fontSize = prevStyles.ranks[idx];
+    });
+    if (footerEl) footerEl.style.fontSize = prevStyles.footer;
     saveBtnText.textContent = originalText;
   }
 });
