@@ -183,9 +183,10 @@ document.getElementById('save-img-btn').addEventListener('click', async () => {
     captureArea.style.padding = "28px 32px 24px";
 
     const rawCanvas = await html2canvas(captureArea, {
-      scale: 1.5,
+      scale: 1,
       backgroundColor: "#F3EC6B",
       useCORS: true,
+      allowTaint: false,
       width: 1080
     });
 
@@ -207,10 +208,25 @@ document.getElementById('save-img-btn').addEventListener('click', async () => {
 
     ctx.drawImage(rawCanvas, offsetX, offsetY, drawW, drawH);
 
-    const link = document.createElement('a');
-    link.download = `SungTon-Wrapped-2026-${userName}.png`;
-    link.href = outCanvas.toDataURL('image/png');
-    link.click();
+    const fileName = `SungTon-Wrapped-2026-${userName}.png`;
+
+    await new Promise((resolve, reject) => {
+      outCanvas.toBlob((blob) => {
+        if (!blob) {
+          reject(new Error("Blob creation failed"));
+          return;
+        }
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        resolve();
+      }, 'image/png');
+    });
   } catch (err) {
     alert("ไม่สามารถบันทึกรูปได้ กรุณาลองใหม่อีกครั้ง");
   } finally {
