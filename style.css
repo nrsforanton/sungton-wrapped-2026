@@ -257,13 +257,13 @@ body {
 }
 
 .result-brand {
-  font-size: clamp(1.2rem, 3.2vw, 2.1rem);
+  font-size: clamp(1.9rem, 3.2vw, 2.1rem);
   font-weight: 800;
   font-style: italic;
 }
 
 .result-edition {
-  font-size: clamp(0.62rem, 1.5vw, 0.82rem);
+  font-size: clamp(1rem, 1.5vw, 0.82rem);
   font-weight: 600;
   letter-spacing: 0.06em;
 }
@@ -313,7 +313,7 @@ body {
 }
 
 .top-rank-title {
-  font-size: clamp(0.76rem, 2vw, 1.05rem);
+  font-size: clamp(1rem, 2vw, 1.05rem);
   font-weight: 700;
   line-height: 1.2;
 }
@@ -329,7 +329,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: clamp(0.68rem, 1.6vw, 0.88rem);
+  font-size: clamp(0.9rem, 1.6vw, 0.88rem);
   font-weight: 600;
   padding-top: 4px;
 }

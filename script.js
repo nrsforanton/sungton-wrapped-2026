@@ -247,7 +247,7 @@ document.getElementById('save-img-btn').addEventListener('click', async () => {
 
 document.getElementById('share-x-btn').addEventListener('click', () => {
   const tweetText = encodeURIComponent(
-    `SungTon Wrapped 2026 — ${userName} ${selectedEmoji}\n- the moments you spent your time with -\n\n#sungtonwrapped2026`
+    `SungTon Wrapped 2026 — ${userName} ${selectedEmoji}\n- the favorite moments of the year -\n\n#sungtonwrapped2026`
   );
   window.open(`https://twitter.com/intent/tweet?text=${tweetText}`, '_blank');
 });
