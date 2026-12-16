@@ -169,6 +169,8 @@ function showResult(top1Moment) {
 
 document.getElementById('save-img-btn').addEventListener('click', async () => {
   const captureArea = document.getElementById('capture-area');
+  const displayNameEl = document.getElementById('display-name');
+  const displayEmojiEl = document.getElementById('display-emoji');
   const saveBtnText = document.querySelector('#save-img-btn .btn-main-text');
   const originalText = saveBtnText.textContent;
   saveBtnText.textContent = "SAVING...";
@@ -176,14 +178,18 @@ document.getElementById('save-img-btn').addEventListener('click', async () => {
   const prevWidth = captureArea.style.width;
   const prevMaxWidth = captureArea.style.maxWidth;
   const prevPadding = captureArea.style.padding;
+  const prevNameFontSize = displayNameEl.style.fontSize;
+  const prevEmojiFontSize = displayEmojiEl.style.fontSize;
 
   try {
     captureArea.style.width = "1080px";
     captureArea.style.maxWidth = "1080px";
     captureArea.style.padding = "28px 32px 24px";
+    displayNameEl.style.fontSize = "34px";
+    displayEmojiEl.style.fontSize = "32px";
 
     const rawCanvas = await html2canvas(captureArea, {
-      scale: 1,
+      scale: 2,
       backgroundColor: "#F3EC6B",
       useCORS: true,
       allowTaint: false,
@@ -233,6 +239,8 @@ document.getElementById('save-img-btn').addEventListener('click', async () => {
     captureArea.style.width = prevWidth;
     captureArea.style.maxWidth = prevMaxWidth;
     captureArea.style.padding = prevPadding;
+    displayNameEl.style.fontSize = prevNameFontSize;
+    displayEmojiEl.style.fontSize = prevEmojiFontSize;
     saveBtnText.textContent = originalText;
   }
 });
